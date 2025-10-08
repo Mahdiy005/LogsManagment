@@ -6,7 +6,7 @@ namespace LogsManagment.Data.Seeds
     {
         public static void Seed(RoleManager<IdentityRole<int>> roleManager)
         {
-            string[] roleNames = { "Admin", "Regular" };
+            string[] roleNames = { "Admin", "User" };
 
             foreach (var roleName in roleNames)
             {
