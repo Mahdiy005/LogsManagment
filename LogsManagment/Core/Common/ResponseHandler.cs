@@ -30,6 +30,17 @@
                     Meta = Meta
                 };
             }
+            public Response<T> Success<T>(T entity, object Meta = null, string message)
+            {
+                return new Response<T>()
+                {
+                    Data = entity,
+                    StatusCode = System.Net.HttpStatusCode.OK,
+                    Succeeded = true,
+                    Message = message,
+                    Meta = Meta
+                };
+            }
             public Response<T> Unauthorized<T>()
             {
                 return new Response<T>()
