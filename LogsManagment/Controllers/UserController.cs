@@ -18,9 +18,16 @@ namespace LogsManagment.Controllers
         }
         [HttpPost("AddUser")]
         [Authorize(Roles = Roles.Admin)]
-        public IActionResult AddUser(AddUserCommandModel addUserCommandModel)
+        public async Task<IActionResult> AddUser([FromBody] AddUserCommandModel addUserCommandModel)
         {
-            var res = mediator.Send(addUserCommandModel).Result;
+            var res = await mediator.Send(addUserCommandModel);
+            return Ok(res);
+        }
+
+        [HttpPost("Login")]
+        public IActionResult Login(LoginUserCommandModel loginUserCommandModel)
+        {
+            var res = mediator.Send(loginUserCommandModel).Result;
             return Ok(res);
         }
     }
