@@ -1,3 +1,4 @@
+using LogsManagment.Core.CustomMiddlewares;
 using LogsManagment.Data.Entities;
 using LogsManagment.Data.Seeds;
 using Microsoft.AspNetCore.Identity;
@@ -28,6 +29,9 @@ namespace LogsManagment
                 .AddEntityFrameworkStores<Data.AppContext>()
                 .AddDefaultTokenProviders();
             #endregion
+            // Media
+            builder.Services.AddMediatR(cfg => cfg.RegisterServicesFromAssembly(typeof(Program).Assembly));
+
 
             builder.Services.AddControllers();
             // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
@@ -42,6 +46,7 @@ namespace LogsManagment
                 app.UseSwagger();
                 app.UseSwaggerUI();
             }
+            app.UseMiddleware<ErrorHandlerMiddleware>();
 
             // Seed Roles
             #region Seed Role (Admin, User)
