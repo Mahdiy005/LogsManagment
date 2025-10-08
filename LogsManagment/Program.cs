@@ -1,3 +1,4 @@
+using LogsManagment.Core.CustomMiddlewares;
 using LogsManagment.Data.Entities;
 using LogsManagment.Data.Seeds;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
@@ -31,6 +32,9 @@ namespace LogsManagment
                 .AddEntityFrameworkStores<Data.AppContext>()
                 .AddDefaultTokenProviders();
             #endregion
+            // Media
+            builder.Services.AddMediatR(cfg => cfg.RegisterServicesFromAssembly(typeof(Program).Assembly));
+
 
             #region Configure Jwt
             // ===== Configure JWT =====
@@ -74,6 +78,7 @@ namespace LogsManagment
                 app.UseSwagger();
                 app.UseSwaggerUI();
             }
+            app.UseMiddleware<ErrorHandlerMiddleware>();
 
             // Seed Roles
             #region Seed Role (Admin, User)

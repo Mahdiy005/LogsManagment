@@ -7,6 +7,7 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <PackageReference Include="FluentValidation" Version="12.0.0" />
     <PackageReference Include="MediatR" Version="13.0.0" />
     <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="8.0.20" />
     <PackageReference Include="Microsoft.AspNetCore.Identity" Version="2.3.1" />
@@ -34,9 +35,6 @@
     <Folder Include="Core\Features\Comments\Queries\Dtos\" />
     <Folder Include="Core\Features\Comments\Queries\Handlers\" />
     <Folder Include="Core\Features\Comments\Queries\Models\" />
-    <Folder Include="Core\Features\Users\Commands\Handlers\" />
-    <Folder Include="Core\Features\Users\Commands\Models\" />
-    <Folder Include="Core\Features\Users\Commands\Validators\" />
     <Folder Include="Core\Features\Users\Queries\Handlers\" />
     <Folder Include="Core\Features\Users\Queries\Models\" />
     <Folder Include="Core\Features\Users\Queries\Dtos\" />
