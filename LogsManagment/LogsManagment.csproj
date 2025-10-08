@@ -23,12 +23,6 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="Core\Features\Logs\Commands\Handlers\" />
-    <Folder Include="Core\Features\Logs\Commands\Models\" />
-    <Folder Include="Core\Features\Logs\Commands\Validators\" />
-    <Folder Include="Core\Features\Logs\Queries\Dtos\" />
-    <Folder Include="Core\Features\Logs\Queries\Handlers\" />
-    <Folder Include="Core\Features\Logs\Queries\Models\" />
     <Folder Include="Core\Features\Comments\Commands\Handlers\" />
     <Folder Include="Core\Features\Comments\Commands\Models\" />
     <Folder Include="Core\Features\Comments\Commands\Validators\" />

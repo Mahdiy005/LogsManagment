@@ -169,7 +169,7 @@ namespace LogsManagment.Data.Migrations
 
                     b.HasIndex("LogId");
 
-                    b.ToTable("UserLog");
+                    b.ToTable("UserLogs");
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRole<int>", b =>
