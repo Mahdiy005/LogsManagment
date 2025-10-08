@@ -10,33 +10,33 @@ namespace LogsManagment.Core.Features.Users.Commands.Handlers
 {
     public class AddUserHandler : ResponseHandler, IRequestHandler<AddUserCommandModel, Response<string>>
     {
-        private readonly UserManager<AppUser> userManager;
+        private readonly UserManager<AppUser> _userManager;
 
-        public AddUserHandler(UserManager<AppUser> _userManager)
+        public AddUserHandler(UserManager<AppUser> userManager)
         {
-            userManager = _userManager;
+            _userManager = userManager;
         }
+
         public async Task<Response<string>> Handle(AddUserCommandModel request, CancellationToken cancellationToken)
         {
-            // Store the user in the database (this is just a placeholder logic)
             var user = new AppUser
             {
-                UserName = request.Name,
+                UserName = request.Name, // ✅ use username instead of Name
                 Email = request.Email
             };
 
-            var res = await userManager.CreateAsync(user, request.Password);
-            if (res.Succeeded)
+            var result = await _userManager.CreateAsync(user, request.Password);
+
+            if (!result.Succeeded)
             {
-                // assign role as regular
-                userManager.AddToRoleAsync(user, Roles.User).Wait();
-                return Success("User added successfully");
-            }
-            else
-            {
-                var errors = string.Join(", ", res.Errors.Select(e => e.Description));
+                var errors = string.Join(", ", result.Errors.Select(e => e.Description));
                 return BadRequest<string>(errors);
             }
+
+            // ✅ Assign "Regular" role (must exist in DB)
+            await _userManager.AddToRoleAsync(user, Roles.User);
+
+            return Success("User added successfully");
         }
     }
 }
