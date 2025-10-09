@@ -279,7 +279,12 @@ namespace LogsManagment.Data.Migrations
                     b.Property<int>("RoleId")
                         .HasColumnType("int");
 
+                    b.Property<int?>("AppUserId")
+                        .HasColumnType("int");
+
                     b.HasKey("UserId", "RoleId");
+
+                    b.HasIndex("AppUserId");
 
                     b.HasIndex("RoleId");
 
@@ -383,6 +388,10 @@ namespace LogsManagment.Data.Migrations
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserRole<int>", b =>
                 {
+                    b.HasOne("LogsManagment.Data.Entities.AppUser", null)
+                        .WithMany("UserRoles")
+                        .HasForeignKey("AppUserId");
+
                     b.HasOne("Microsoft.AspNetCore.Identity.IdentityRole<int>", null)
                         .WithMany()
                         .HasForeignKey("RoleId")
@@ -412,6 +421,8 @@ namespace LogsManagment.Data.Migrations
                     b.Navigation("Comments");
 
                     b.Navigation("CreatedLogs");
+
+                    b.Navigation("UserRoles");
                 });
 
             modelBuilder.Entity("LogsManagment.Data.Entities.Log", b =>

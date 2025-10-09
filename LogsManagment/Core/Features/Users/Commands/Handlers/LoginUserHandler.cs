@@ -1,5 +1,4 @@
 ﻿using LogsManagment.Core.Common;
-using LogsManagment.Core.Common.SchoolProject.Core.Basics;
 using LogsManagment.Core.Features.Users.Commands.Models;
 using LogsManagment.Data.Entities;
 using MediatR;

@@ -1,5 +1,4 @@
 ﻿using LogsManagment.Core.Common;
-using LogsManagment.Core.Common.SchoolProject.Core.Basics;
 using LogsManagment.Core.Enums;
 using LogsManagment.Core.Features.Users.Commands.Models;
 using LogsManagment.Data.Entities;
@@ -36,7 +35,7 @@ namespace LogsManagment.Core.Features.Users.Commands.Handlers
             // ✅ Assign "Regular" role (must exist in DB)
             await _userManager.AddToRoleAsync(user, Roles.User);
 
-            return Success("User added successfully");
+            return Success<string>("User added successfully");
         }
     }
 }
