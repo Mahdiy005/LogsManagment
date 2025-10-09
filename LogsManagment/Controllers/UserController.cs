@@ -30,5 +30,13 @@ namespace LogsManagment.Controllers
             var res = mediator.Send(loginUserCommandModel).Result;
             return Ok(res);
         }
+
+        [HttpPost("AssignUserToLog")]
+        [Authorize(Roles = Roles.Admin)]
+        public async Task<IActionResult> AssignUserToLog([FromBody] AssignUserToLogCommandModel assignUserToLogCommandModel)
+        {
+            var res = await mediator.Send(assignUserToLogCommandModel);
+            return Ok(res);
+        }
     }
 }
