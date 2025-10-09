@@ -1,4 +1,5 @@
 using LogsManagment.Core.CustomMiddlewares;
+using LogsManagment.Core.Hubs;
 using LogsManagment.Data.Entities;
 using LogsManagment.Data.Seeds;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
@@ -25,11 +26,12 @@ namespace LogsManagment
             // Add CORS policy
             builder.Services.AddCors(options =>
             {
-                options.AddPolicy("AllowAll", policy =>
+                options.AddPolicy("AllowFrontend", policy =>
                 {
-                    policy.AllowAnyOrigin()
+                    policy.WithOrigins("http://localhost:5500")
+                          .AllowAnyHeader()
                           .AllowAnyMethod()
-                          .AllowAnyHeader();
+                          .AllowCredentials();
                 });
             });
 
@@ -46,7 +48,8 @@ namespace LogsManagment
             #endregion
             // Media
             builder.Services.AddMediatR(cfg => cfg.RegisterServicesFromAssembly(typeof(Program).Assembly));
-
+            // SignalR Hubs
+            builder.Services.AddSignalR();
 
             #region Configure Jwt
             builder.Services.AddAuthentication(options =>
@@ -65,6 +68,22 @@ namespace LogsManagment
                     ValidAudience = builder.Configuration["Jwt:Audience"],
                     ValidIssuer = builder.Configuration["Jwt:Issuer"],
                     IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes("SuperSecretKeyForJWTTokenGeneration2025ThisIsAVeryStrongSecretKeyForJWT!"))
+                };
+                //  Ïí Ãåã ÎØæÉ ÚÔÇä SignalR íÞÏÑ íÇÎÏ ÇáÜ token ãä ÇáÜ query string
+                options.Events = new JwtBearerEvents
+                {
+                    OnMessageReceived = context =>
+                    {
+                        var accessToken = context.Request.Query["access_token"];
+
+                        // If the request is for our SignalR hub...
+                        var path = context.HttpContext.Request.Path;
+                        if (!string.IsNullOrEmpty(accessToken) && path.StartsWithSegments("/hubs/notifications"))
+                        {
+                            context.Token = accessToken;
+                        }
+                        return Task.CompletedTask;
+                    }
                 };
             });
             #endregion
@@ -97,7 +116,7 @@ namespace LogsManagment
             app.UseHttpsRedirection();
 
             // Use CORS before authentication/authorization
-            app.UseCors("AllowAll");
+            app.UseCors("AllowFrontend");
 
             app.UseAuthentication();
             app.UseAuthorization();
@@ -105,6 +124,8 @@ namespace LogsManagment
 
 
             app.MapControllers();
+            // Map SignalR Hubs
+            app.MapHub<NotificationHub>("/hubs/notifications");
 
             app.Run();
         }

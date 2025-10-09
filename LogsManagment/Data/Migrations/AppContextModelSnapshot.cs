@@ -123,7 +123,7 @@ namespace LogsManagment.Data.Migrations
 
                     b.HasIndex("UserId");
 
-                    b.ToTable("Comments");
+                    b.ToTable("Comments", (string)null);
                 });
 
             modelBuilder.Entity("LogsManagment.Data.Entities.Log", b =>
@@ -151,7 +151,7 @@ namespace LogsManagment.Data.Migrations
 
                     b.HasIndex("AdminId");
 
-                    b.ToTable("Logs");
+                    b.ToTable("Logs", (string)null);
                 });
 
             modelBuilder.Entity("LogsManagment.Data.Entities.UserLog", b =>
@@ -169,7 +169,7 @@ namespace LogsManagment.Data.Migrations
 
                     b.HasIndex("LogId");
 
-                    b.ToTable("UserLogs");
+                    b.ToTable("UserLogs", (string)null);
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRole<int>", b =>

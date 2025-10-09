@@ -19,6 +19,6 @@ namespace LogsManagment.Data.Entities
 
         public virtual ICollection<UserLog> AssignedLogs { get; set; }
         public virtual ICollection<Comment> Comments { get; set; }
-        public virtual ICollection<AppUserRoles> UserRoles { get; set; }
+        public virtual ICollection<IdentityUserRole<int>> UserRoles { get; set; }
     }
 }
