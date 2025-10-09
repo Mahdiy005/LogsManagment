@@ -1,8 +1,10 @@
 ﻿using LogsManagment.Core.Common;
 using LogsManagment.Core.Features.Users.Commands.Models;
+using LogsManagment.Core.Hubs;
 using LogsManagment.Data.Entities;
 using MediatR;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.SignalR;
 using Microsoft.EntityFrameworkCore;
 
 namespace LogsManagment.Core.Features.Users.Commands.Handlers
@@ -11,11 +13,13 @@ namespace LogsManagment.Core.Features.Users.Commands.Handlers
     {
         private readonly Data.AppContext _appContext;
         private readonly UserManager<AppUser> _userManager;
+        private readonly IHubContext<NotificationHub> hubContext;
 
-        public AssignUserToLogHandler(Data.AppContext appContext, UserManager<AppUser> userManager)
+        public AssignUserToLogHandler(Data.AppContext appContext, UserManager<AppUser> userManager, IHubContext<NotificationHub> hubContext)
         {
             _appContext = appContext;
             _userManager = userManager;
+            this.hubContext = hubContext;
         }
 
         public async Task<Response<string>> Handle(AssignUserToLogCommandModel request, CancellationToken cancellationToken)
@@ -50,6 +54,11 @@ namespace LogsManagment.Core.Features.Users.Commands.Handlers
             }, cancellationToken);
 
             await _appContext.SaveChangesAsync(cancellationToken);
+
+            // ✅ Send real-time notification to the user
+            await hubContext.Clients.User(user.Id.ToString())
+                .SendAsync("ReceiveNotification", $"You have been assigned to Log ID {request.LogId}");
+
 
             return Created($"User '{user.UserName}' assigned to log successfully.");
         }
