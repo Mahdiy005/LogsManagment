@@ -49,6 +49,15 @@
                 Message = "UnAuthorized"
             };
         }
+        public Response<T> Forbidden<T>(string message = "Forbidden")
+        {
+            return new Response<T>()
+            {
+                StatusCode = System.Net.HttpStatusCode.Unauthorized,
+                Succeeded = true,
+                Message = message
+            };
+        }
         public Response<T> BadRequest<T>(string Message = null)
         {
             return new Response<T>()
