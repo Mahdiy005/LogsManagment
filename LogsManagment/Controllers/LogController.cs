@@ -32,5 +32,14 @@ namespace LogsManagment.Controllers
             var res = await mediator.Send(query);
             return Ok(res);
         }
+
+        [HttpGet("GetById/{logId}")]
+        [Authorize(Roles = Roles.Admin + "," + Roles.User)]
+        public async Task<IActionResult> GetLogById(int logId)
+        {
+            var query = new Core.Features.Logs.Queries.Models.GetSingleQueryModel { LogId = logId };
+            var res = await mediator.Send(query);
+            return Ok(res);
+        }
     }
 }
