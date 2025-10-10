@@ -30,8 +30,16 @@ bld/
 [Bb]in/
 [Oo]bj/
 [Oo]ut/
-[Ll]og/
-[Ll]ogs/
+
+# Log files - Specific patterns to avoid ignoring source code folders
+*.log
+*.txt
+[Bb]in/[Ll]og*/
+[Oo]bj/[Ll]og*/
+[Dd]ebug/[Ll]og*/
+[Rr]elease/[Ll]og*/
+*/*uild/*og*/
+*/[Oo]utput/*og*/
 
 # Visual Studio 2015/2017 cache/options directory
 .vs/
@@ -90,7 +98,6 @@ StyleCopReport.xml
 *.tmp
 *.tmp_proj
 *_wpftmp.csproj
-*.log
 *.vspscc
 *.vssscc
 .builds
