@@ -2,6 +2,8 @@ using LogsManagment.Core.CustomMiddlewares;
 using LogsManagment.Core.Hubs;
 using LogsManagment.Data.Entities;
 using LogsManagment.Data.Seeds;
+using LogsManagment.Services.Implementations;
+using LogsManagment.Services.Interfaces;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
@@ -50,6 +52,8 @@ namespace LogsManagment
             builder.Services.AddMediatR(cfg => cfg.RegisterServicesFromAssembly(typeof(Program).Assembly));
             // SignalR Hubs
             builder.Services.AddSignalR();
+            // IAuth service
+            builder.Services.AddScoped<IAuthService, AuthService>();
 
             #region Configure Jwt
             builder.Services.AddAuthentication(options =>
@@ -67,8 +71,11 @@ namespace LogsManagment
                     ValidateAudience = true,
                     ValidAudience = builder.Configuration["Jwt:Audience"],
                     ValidIssuer = builder.Configuration["Jwt:Issuer"],
-                    IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes("SuperSecretKeyForJWTTokenGeneration2025ThisIsAVeryStrongSecretKeyForJWT!"))
+                    IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes("SuperSecretKeyForJWTTokenGeneration2025ThisIsAVeryStrongSecretKeyForJWT!")),
+                    ClockSkew = TimeSpan.Zero
+
                 };
+
                 //  œÌ √Â„ ŒÿÊ… ⁄‘«‰ SignalR Ìﬁœ— Ì«Œœ «·‹ token „‰ «·‹ query string
                 options.Events = new JwtBearerEvents
                 {
@@ -85,6 +92,7 @@ namespace LogsManagment
                         return Task.CompletedTask;
                     }
                 };
+
             });
             #endregion
 
