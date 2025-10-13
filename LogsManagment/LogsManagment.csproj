@@ -29,11 +29,7 @@
     <Folder Include="Core\Features\Comments\Queries\Dtos\" />
     <Folder Include="Core\Features\Comments\Queries\Handlers\" />
     <Folder Include="Core\Features\Comments\Queries\Models\" />
-    <Folder Include="Core\Features\Users\Queries\Handlers\" />
-    <Folder Include="Core\Features\Users\Queries\Models\" />
     <Folder Include="Core\Features\Users\Queries\Dtos\" />
-    <Folder Include="Services\Interfaces\" />
-    <Folder Include="Services\Implementations\" />
   </ItemGroup>
 
 </Project>
